@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CM with MN - Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+</head>
+<body>
+    <div id="login-container" class="container">
+        <div class="login-box">
+            <div class="login-left">
+                <img src="images/study-image.jpg" alt="Student studying">
+            </div>
+            <div class="login-right">
+                <div class="logo">
+                    <h1>CM with MN</h1>
+                    <p>Combined Maths - Madushan Neranjan</p>
+                    <p class="sinhala-text">ඔබේ අධ්‍යාපන ගමන සාර්ථක කරගන්න පියවරක්</p>
+                </div>
+                <div class="login-icons">
+                    <div class="icon red"></div>
+                    <div class="icon green"></div>
+                    <div class="icon blue"></div>
+                    <div class="icon yellow"></div>
+                </div>
+                <div id="login-form">
+                    <h2>Login</h2>
+                    <div class="input-group">
+                        <input type="email" id="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button id="login-btn" class="btn-primary">Login</button>
+                    <button id="google-login" class="btn-google">
+                        <img src="images/google-icon.svg" alt="Google">
+                        Continue with Google
+                    </button>
+                    <div class="login-footer">
+                        <p><a href="#" id="register-link">How to Register?</a></p>
+                        <p>Hotline Contact: 0741591204</p>
+                        <p class="powered-by">Powered by GRID Developers (Pvt)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboard-container" class="container hidden">
+        <div class="sidebar">
+            <div class="search-box">
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="menu-item active">
+                <span class="icon">📚</span>
+                <span>My Lessons</span>
+            </div>
+            <div class="menu-item">
+                <span class="icon">📅</span>
+                <span>A/L 2027</span>
+            </div>
+            <div class="menu-item">
+                <span class="icon">📅</span>
+                <span>A/L 2026</span>
+            </div>
+            <div class="menu-item">
+                <span class="icon">📅</span>
+                <span>A/L 2025</span>
+            </div>
+            <div class="menu-item">
+                <span class="icon">🎬</span>
+                <span>AL Video Modules</span>
+            </div>
+            <div class="menu-item">
+                <span class="icon">📝</span>
+                <span>GIT</span>
+            </div>
+            <div class="menu-item">
+                <span class="icon">📚</span>
+                <span>O/L Courses</span>
+            </div>
+            <div class="menu-item">
+                <span class="icon">💻</span>
+                <span>Practical Sessions</span>
+            </div>
+            <div class="menu-item">
+                <span class="icon">👨‍🏫</span>
+                <span>Tutes</span>
+            </div>
+            <div class="menu-item">
+                <span class="icon">📄</span>
+                <span>Past Papers</span>
+            </div>
+            <div class="menu-item">
+                <span class="icon">📑</span>
+                <span>PDFs</span>
+            </div>
+            <div class="menu-item">
+                <span class="icon">💰</span>
+                <span>Payments & Socials</span>
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <h1>A/L 2026</h1>
+                <div class="user-actions">
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </div>
+            <div id="lessons-container">
+                <!-- Lessons will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-container" class="container hidden">
+        <div class="admin-header">
+            <h1>Admin Dashboard</h1>
+            <button id="admin-logout-btn">Logout</button>
+        </div>
+        <div class="admin-content">
+            <div class="admin-section">
+                <h2>Add Lesson Access</h2>
+                <div class="input-group">
+                    <input type="email" id="student-email" placeholder="Student Email" required>
+                </div>
+                <div class="input-group">
+                    <select id="lesson-select">
+                        <option value="">Select Lesson</option>
+                        <option value="january-mechanics">January - Mechanics</option>
+                        <option value="february-calculus">February - Calculus</option>
+                        <option value="march-probability">March - Probability</option>
+                        <!-- More options can be added -->
+                    </select>
+                </div>
+                <button id="add-access-btn" class="btn-primary">Add Access</button>
+            </div>
+            <div class="admin-section">
+                <h2>Current Access List</h2>
+                <div id="access-list">
+                    <!-- Access list will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
